@@ -22,10 +22,12 @@ public class ConveyerBelt : MonoBehaviour
     [SerializeField] private LineRenderer _lineRenderer;
     [SerializeField] private List<ConveyerBeltItem> _items;
 
+    private int currentNum = 0;
+
 
     private void FixedUpdate()
     {
-        for (int i = 0; i < _items.Count; i++)
+        for (int i = currentNum; i < _items.Count; i++)
         {
             ConveyerBeltItem beltItem = _items[i];
             Transform item = _items[i].item;
@@ -62,17 +64,26 @@ public class ConveyerBelt : MonoBehaviour
     public void NewItem() 
     {
         GameObject temp = Instantiate(newItem, Vector3.zero, Quaternion.identity);
+        temp.GetComponent<Item>().SetBelt(this);
+        temp.GetComponent<Item>().SetNum(1);
         ConveyerBeltItem spawnedItem = new ConveyerBeltItem();
         spawnedItem.item = temp.transform;
-        (temp.GetComponent<Item>()).SetNum(1);
         _items.Add(spawnedItem);
     }
 
-    public void PlaceItem(GameObject item)
+    public void PlaceItem(int num)
     {
         GameObject temp = Instantiate(newItem, Vector3.zero, Quaternion.identity);
-        item.item = temp.transform;
-        _items.Add(item);
+        temp.GetComponent<Item>().SetBelt(this);
+        temp.GetComponent<Item>().SetNum(num);
+        ConveyerBeltItem spawnedItem = new ConveyerBeltItem();
+        spawnedItem.item = temp.transform;
+        _items.Add(spawnedItem);
+    }
+
+    public void RemoveItem()
+    {
+        _items.RemoveAt(currentNum);
     }
 
 }

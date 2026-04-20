@@ -23,7 +23,7 @@ public class Spawner : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (belt != null && spawnTime <= 0) 
+        if (building.Placed == true && belt != null && spawnTime <= 0) 
         {
             spawnTime = spawnWait;
             belt.NewItem();
